@@ -1,8 +1,1 @@
-{{- $raw := .Page.RawContent -}}
-{{- $body := replaceRE "(?s)^---.*?---" "" $raw -}}
-{{- $body = replaceRE `\{\{[<%][^}]*[>%]\}\}` "" $body -}}
-{{- $chars := int (strings.RuneCount (replaceRE `\s` "" (plainify $body))) -}}
-{{- if eq $chars 0 }}{{ $chars = .Page.WordCount }}{{ end -}}
-{{- $mins := int (math.Ceil (div (float $chars) 300.0)) -}}
-{{- if lt $mins 1 }}{{ $mins = 1 }}{{ end -}}
-<span class="post-reading-meta" style="display:block;font-size:.92em;color:var(--secondary);margin:.2em 0 1.4em">全文约 {{ $chars }} 字 · 预计阅读 {{ $mins }} 分钟</span>
+{{- $raw := .Page.RawContent -}}{{ $body := replaceRE "(?s)^---.*?---" "" $raw -}}{{ $body = replaceRE `\{\{[<%][^}]*[>%]\}\}` "" $body -}}{{ $chars := int (strings.RuneCount (replaceRE `\s` "" (plainify $body))) -}}{{ if eq $chars 0 }}{{ $chars = .Page.WordCount }}{{ end -}}{{ $mins := int (math.Ceil (div (float $chars) 300.0)) -}}{{ if lt $mins 1 }}{{ $mins = 1 }}{{ end }}</p><p class="post-reading-meta">全文约 {{ $chars }} 字 · 预计阅读 {{ $mins }} 分钟</p><p>

@@ -1,0 +1,3 @@
+.post-content p{text-indent:2em}
+.post-content p.post-reading-meta{text-indent:0;font-size:.92em;color:var(--secondary);margin:.2em 0 1.4em}
+.post-content p:empty{display:none}
